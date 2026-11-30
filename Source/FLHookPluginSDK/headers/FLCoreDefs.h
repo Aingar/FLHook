@@ -30,17 +30,31 @@ class Vector
 public:
 	float x, y, z;
 
-	Vector& operator-(Vector& a) {
+	Vector& operator-=(Vector& a) {
 		this->x -= a.x;
 		this->y -= a.y;
 		this->z -= a.z;
 		return *this;
 	}
-	Vector& operator+(Vector& a) {
+	Vector& operator+=(Vector& a) {
 		this->x += a.x;
 		this->y += a.y;
 		this->z += a.z;
 		return *this;
+	}
+	Vector operator-(Vector& a) {
+		Vector ret;
+		ret.x = this->x - a.x;
+		ret.y = this->y - a.y;
+		ret.z = this->z - a.z;
+		return ret;
+	}
+	Vector operator+(Vector& a) {
+		Vector ret;
+		ret.x = this->x + a.x;
+		ret.y = this->y + a.y;
+		ret.z = this->z + a.z;
+		return ret;
 	}
 };
 

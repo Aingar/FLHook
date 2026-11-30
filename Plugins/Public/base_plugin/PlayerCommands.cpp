@@ -2205,6 +2205,33 @@ namespace PlayerCommands
 						PrintUserCmdText(client, L"ERR Out of range");
 						return;
 					}
+					for (uint modIndex = 0; modIndex < base->modules.size();++modIndex)
+					{
+						if (modIndex == index)
+						{
+							continue;
+						}
+						auto defMod = dynamic_cast<DefenseModule*>(base->modules[modIndex]);
+						if (!defMod)
+						{
+							continue;
+						}
+
+						if (HkDistance3D(new_pos, defMod->pos) < 50)
+						{
+							PrintUserCmdText(client, L"ERR Too close to another defense module!");
+							return;
+						}
+						Vector diff = base->position - defMod->pos;
+						Vector reversePos = defMod->pos + diff + diff;
+
+						if (HkDistance3D(new_pos, reversePos) < 50)
+						{
+							PrintUserCmdText(client, L"ERR Too close to another defense module!");
+							return;
+						}
+
+					}
 
 					mod->pos = new_pos;
 
